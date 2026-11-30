@@ -8,6 +8,11 @@ A classic 2D asteroid shooting and survival game made using Godot and GDScript. 
 
 I build this as a starting in this gave-dev so while i learning this I planned this because I found this easy to make as i know major concepts to make this. And I want to ship this to ysws too soo! 
 
+## Play the Game
+
+- [Play in Browser](https://fou-shrex.itch.io/asteroid)
+- [Download for Windows](https://github.com/FOU-SHREX/ASTEROID/releases/tag/v1.0)
+
 
 
 ## Features
