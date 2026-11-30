@@ -1,0 +1,405 @@
+[gd_scene format=3 uid="uid://b0xi385gasq35"]
+
+[ext_resource type="Script" uid="uid://d126vhl3oyjwx" path="res://scene/level.gd" id="1_7g0b6"]
+[ext_resource type="Texture2D" uid="uid://cwexshdvhqsv3" path="res://assets/Backgrounds/purple.png" id="1_36wlx"]
+[ext_resource type="PackedScene" uid="uid://d3kx7wxala6a5" path="res://scene/player.tscn" id="2_dmi07"]
+[ext_resource type="Texture2D" uid="uid://bmn6ya5m864ei" path="res://assets/PNG/Effects/star1.png" id="3_ismto"]
+[ext_resource type="Texture2D" uid="uid://cwdmewjd8fkdf" path="res://assets/PNG/Effects/star2.png" id="4_bddx0"]
+[ext_resource type="Texture2D" uid="uid://c6p7pktcj2b0" path="res://assets/PNG/Effects/star3.png" id="5_u2b8d"]
+[ext_resource type="PackedScene" uid="uid://cskw6qaj4wjft" path="res://scene/ui.tscn" id="7_bddx0"]
+[ext_resource type="AudioStream" uid="uid://dctf865wf3khx" path="res://assets/Bonus/sfx_shieldDown.ogg" id="8_u2b8d"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wyvho"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ismto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bddx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_u2b8d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bddx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ismto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bddx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_u2b8d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bddx0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2eg7s"]
+size = Vector2(56, 725)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1h5vk"]
+size = Vector2(1448, 96)
+
+[node name="level" type="Node2D" unique_id=1067054108]
+script = ExtResource("1_7g0b6")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=1458177450]
+position = Vector2(642.5, 378.5)
+scale = Vector2(5.2929688, 3.2226563)
+texture = ExtResource("1_36wlx")
+metadata/_edit_lock_ = true
+
+[node name="Stars" type="Node2D" parent="." unique_id=1030750258]
+metadata/_edit_lock_ = true
+
+[node name="Star1" type="AnimatedSprite2D" parent="Stars" unique_id=49822581]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.5735926
+speed_scale = 0.05
+
+[node name="Star2" type="AnimatedSprite2D" parent="Stars" unique_id=2033754664]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star3" type="AnimatedSprite2D" parent="Stars" unique_id=1011288482]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star4" type="AnimatedSprite2D" parent="Stars" unique_id=1238856944]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star5" type="AnimatedSprite2D" parent="Stars" unique_id=706869856]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star6" type="AnimatedSprite2D" parent="Stars" unique_id=193134609]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star7" type="AnimatedSprite2D" parent="Stars" unique_id=1008469519]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star8" type="AnimatedSprite2D" parent="Stars" unique_id=1588630267]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star9" type="AnimatedSprite2D" parent="Stars" unique_id=925802395]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star10" type="AnimatedSprite2D" parent="Stars" unique_id=13121030]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star11" type="AnimatedSprite2D" parent="Stars" unique_id=154184455]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star12" type="AnimatedSprite2D" parent="Stars" unique_id=1777051139]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star13" type="AnimatedSprite2D" parent="Stars" unique_id=664621318]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star14" type="AnimatedSprite2D" parent="Stars" unique_id=1738856968]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star15" type="AnimatedSprite2D" parent="Stars" unique_id=1060464651]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star16" type="AnimatedSprite2D" parent="Stars" unique_id=1971861053]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star17" type="AnimatedSprite2D" parent="Stars" unique_id=688220011]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star18" type="AnimatedSprite2D" parent="Stars" unique_id=938653101]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star19" type="AnimatedSprite2D" parent="Stars" unique_id=1967167237]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star20" type="AnimatedSprite2D" parent="Stars" unique_id=661999855]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star21" type="AnimatedSprite2D" parent="Stars" unique_id=554514223]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star22" type="AnimatedSprite2D" parent="Stars" unique_id=1891640972]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star23" type="AnimatedSprite2D" parent="Stars" unique_id=196805874]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star24" type="AnimatedSprite2D" parent="Stars" unique_id=360498431]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star25" type="AnimatedSprite2D" parent="Stars" unique_id=980259589]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star26" type="AnimatedSprite2D" parent="Stars" unique_id=1527371612]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star27" type="AnimatedSprite2D" parent="Stars" unique_id=1241309093]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star28" type="AnimatedSprite2D" parent="Stars" unique_id=1822661342]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star29" type="AnimatedSprite2D" parent="Stars" unique_id=1650685548]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star30" type="AnimatedSprite2D" parent="Stars" unique_id=897206224]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star31" type="AnimatedSprite2D" parent="Stars" unique_id=1891918230]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star32" type="AnimatedSprite2D" parent="Stars" unique_id=198600259]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star33" type="AnimatedSprite2D" parent="Stars" unique_id=1587587973]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star34" type="AnimatedSprite2D" parent="Stars" unique_id=173218890]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star35" type="AnimatedSprite2D" parent="Stars" unique_id=2005460733]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star36" type="AnimatedSprite2D" parent="Stars" unique_id=1254515638]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star37" type="AnimatedSprite2D" parent="Stars" unique_id=1188751736]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star38" type="AnimatedSprite2D" parent="Stars" unique_id=1076469932]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star39" type="AnimatedSprite2D" parent="Stars" unique_id=593610005]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+
+[node name="Star40" type="AnimatedSprite2D" parent="Stars" unique_id=917354518]
+position = Vector2(29, 25)
+sprite_frames = SubResource("SpriteFrames_wyvho")
+autoplay = "default"
+frame_progress = 0.43769252
+speed_scale = 0.05
+metadata/_edit_lock_ = true
+
+[node name="player" parent="." unique_id=367847567 instance=ExtResource("2_dmi07")]
+position = Vector2(683, 529)
+
+[node name="Border" type="Node2D" parent="." unique_id=1713761156]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Border" unique_id=280764735]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D" unique_id=1640280912]
+position = Vector2(1359.5, 360)
+shape = SubResource("RectangleShape2D_2eg7s")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Border" unique_id=995986392]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D2" unique_id=893697766]
+position = Vector2(-28, 361.5)
+shape = SubResource("RectangleShape2D_2eg7s")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Border" unique_id=1322707361]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D3" unique_id=2045169821]
+position = Vector2(666, -49)
+shape = SubResource("RectangleShape2D_1h5vk")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Border" unique_id=270466787]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D4" unique_id=1865539795]
+position = Vector2(662, 770)
+shape = SubResource("RectangleShape2D_1h5vk")
+
+[node name="MeteorTimer" type="Timer" parent="." unique_id=1627155978]
+wait_time = 0.5
+autostart = true
+
+[node name="Meteor" type="Node2D" parent="." unique_id=278252334]
+
+[node name="Lasers" type="Node2D" parent="." unique_id=995914524]
+
+[node name="UI" parent="." unique_id=163919110 instance=ExtResource("7_bddx0")]
+
+[node name="ShieldTimer" type="Timer" parent="." unique_id=995223146]
+wait_time = 60.0
+autostart = true
+
+[node name="Shield" type="Node2D" parent="." unique_id=2016259954]
+
+[node name="ReLife" type="Node2D" parent="." unique_id=641092989]
+
+[node name="ReLifeTimer" type="Timer" parent="." unique_id=1243448874]
+
+[node name="ReLifeSound" type="AudioStreamPlayer2D" parent="." unique_id=570830560]
+stream = ExtResource("8_u2b8d")
+volume_db = 7.298
+pitch_scale = 0.55
+
+[connection signal="laser" from="player" to="." method="_on_player_laser"]
+[connection signal="timeout" from="MeteorTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="MeteorTimer" to="." method="_on_meteor_timer_timeout"]
+[connection signal="timeout" from="ShieldTimer" to="." method="_on_shield_timer_timeout"]
+[connection signal="timeout" from="ReLifeTimer" to="." method="_on_re_life_timer_timeout"]

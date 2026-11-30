@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bfsa7i7b5rd30"]
+
+[ext_resource type="Script" uid="uid://n0hvblre3gvx" path="res://scene/laser.gd" id="1_8sewo"]
+[ext_resource type="Texture2D" uid="uid://pv7xe6al8tji" path="res://assets/PNG/Lasers/laserRed06.png" id="1_55k48"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2eg7s"]
+radius = 6.8
+height = 38.0
+
+[node name="Laser" type="Area2D" unique_id=1101256727]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_8sewo")
+
+[node name="laserImage" type="Sprite2D" parent="." unique_id=986850878]
+texture = ExtResource("1_55k48")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=679381572]
+shape = SubResource("CapsuleShape2D_2eg7s")

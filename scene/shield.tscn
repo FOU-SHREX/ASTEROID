@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cnd6718hft4x2"]
+
+[ext_resource type="Texture2D" uid="uid://dg8q3u5wlfli2" path="res://assets/PNG/Power-ups/shield_bronze.png" id="1_0p0gr"]
+[ext_resource type="Script" uid="uid://dq8s45asoyyoc" path="res://scene/shield.gd" id="1_wm7db"]
+
+[node name="Shield" type="Area2D" unique_id=1505582505]
+collision_layer = 16
+collision_mask = 9
+script = ExtResource("1_wm7db")
+
+[node name="ShieldImage" type="Sprite2D" parent="." unique_id=218363236]
+position = Vector2(3, -2)
+scale = Vector2(1.2, 1.1333333)
+texture = ExtResource("1_0p0gr")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=560126991]
+position = Vector2(3.1142254, -1.5000007)
+scale = Vector2(1.2284482, 1.1875)
+polygon = PackedVector2Array(-14, -15, 14, -15, 11, 4, 1, 15, -11, 7, -15, -15)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

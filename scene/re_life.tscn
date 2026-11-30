@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bwe4gty18d2y7"]
+
+[ext_resource type="Script" uid="uid://djp8qnxceauhc" path="res://scene/re_life.gd" id="1_vans0"]
+[ext_resource type="Texture2D" uid="uid://contkg3v1fxas" path="res://assets/PNG/Power-ups/pill_red.png" id="2_5c32s"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2eg7s"]
+radius = 8.481547
+height = 35.381737
+
+[node name="ReLife" type="Area2D" unique_id=730642713]
+collision_layer = 32
+collision_mask = 9
+script = ExtResource("1_vans0")
+
+[node name="ReLifeImage" type="Sprite2D" parent="." unique_id=154133107]
+scale = Vector2(1.3636364, 1.3571428)
+texture = ExtResource("2_5c32s")
+
+[node name="ReLifeCollision" type="CollisionShape2D" parent="." unique_id=101773328]
+rotation = 0.8150688
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_2eg7s")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1699561398]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

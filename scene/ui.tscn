@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cskw6qaj4wjft"]
+
+[ext_resource type="Script" uid="uid://bft0tirimcof2" path="res://scene/ui.gd" id="1_kee8w"]
+[ext_resource type="FontFile" uid="uid://claginvdaqdnj" path="res://assets/Bonus/kenvector_future_thin.ttf" id="1_s2f8l"]
+[ext_resource type="Texture2D" uid="uid://bn5jd2v6yvplo" path="res://assets/PNG/UI/playerLife1_red.png" id="2_kee8w"]
+
+[node name="UI" type="CanvasLayer" unique_id=163919110 groups=["ui"]]
+script = ExtResource("1_kee8w")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=95097811]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -77.5
+offset_right = 77.5
+offset_bottom = 139.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 11
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1480405296]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.80784315, 0.39215687, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("1_s2f8l")
+theme_override_font_sizes/font_size = 53
+text = "0"
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=786707804]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 189.0
+grow_vertical = 0
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=2120268848]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer2/HBoxContainer" unique_id=1362974713]
+layout_mode = 2
+texture = ExtResource("2_kee8w")
+stretch_mode = 2
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=1011103557]
+autostart = true
+
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]

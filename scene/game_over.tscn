@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://ypup6w5uagfk"]
+
+[ext_resource type="FontFile" uid="uid://mi5cjm0x5ua8" path="res://assets/Bonus/kenvector_future.ttf" id="1_8uq5u"]
+[ext_resource type="Script" uid="uid://dn8vx8mglcb33" path="res://scene/game_over.gd" id="1_mxr41"]
+[ext_resource type="AudioStream" uid="uid://cwt1lsojwrbwb" path="res://assets/Bonus/sfx_lose.ogg" id="3_bc2bx"]
+
+[node name="GameOver" type="Control" unique_id=1742558057]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mxr41")
+
+[node name="BG" type="ColorRect" parent="." unique_id=1797360904]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 722.0
+color = Color(0.22745098, 0.18039216, 0.24705882, 1)
+metadata/_edit_lock_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1161832134]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.0
+offset_top = -51.0
+offset_right = 183.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=278733145]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=625431618]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_8uq5u")
+theme_override_font_sizes/font_size = 51
+text = "GAME OVER"
+
+[node name="Label2" type="Label" parent="CenterContainer/VBoxContainer" unique_id=255386582]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_8uq5u")
+theme_override_font_sizes/font_size = 35
+text = "SCORE : "
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1462285072]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -245.0
+offset_top = -55.0
+offset_right = 245.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1506806615]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_8uq5u")
+theme_override_font_sizes/font_size = 25
+text = "Press space to start again"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1435642938]
+stream = ExtResource("3_bc2bx")
+volume_db = -5.474
+autoplay = true

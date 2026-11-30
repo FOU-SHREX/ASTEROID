@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://d3kx7wxala6a5"]
+
+[ext_resource type="Script" uid="uid://cuhmx87i67fa2" path="res://scene/player.gd" id="1_hjaqi"]
+[ext_resource type="Texture2D" uid="uid://bm3eaaqc1fahc" path="res://assets/PNG/playerShip1_red.png" id="1_xo3ru"]
+[ext_resource type="AudioStream" uid="uid://clwhkkwk11uy7" path="res://assets/Bonus/sfx_laser1.ogg" id="3_fvtld"]
+[ext_resource type="AudioStream" uid="uid://c6m7gu2lbgh1w" path="res://assets/Bonus/sfx_twoTone.ogg" id="4_ct4mp"]
+[ext_resource type="Texture2D" uid="uid://b0wgwmyclo52m" path="res://assets/PNG/playerShip1_orange.png" id="5_g2vtq"]
+[ext_resource type="Texture2D" uid="uid://cys7m6fb5dike" path="res://assets/PNG/playerShip1_green.png" id="6_2fvbb"]
+[ext_resource type="Texture2D" uid="uid://dt4bvmk7ff0dj" path="res://assets/PNG/playerShip1_blue.png" id="7_ml7e8"]
+[ext_resource type="AudioStream" uid="uid://dk5uek76rclw" path="res://assets/Bonus/sfx_shieldUp.ogg" id="8_ihjo1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1h5vk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xo3ru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g2vtq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2fvbb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ml7e8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="player" type="CharacterBody2D" unique_id=141590924]
+collision_mask = 6
+script = ExtResource("1_hjaqi")
+
+[node name="playerImage" type="Sprite2D" parent="." unique_id=742410367]
+texture = ExtResource("1_xo3ru")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1691293613]
+polygon = PackedVector2Array(-8, -38, 9, -37, 12, -11, 36, 3, 48, -11, 46, 24, 13, 29, 9, 39, -10, 40, -16, 26, -46, 25, -47, -6, -38, 1, -12, -13)
+
+[node name="LaserStartPosition" type="Marker2D" parent="." unique_id=2076091195]
+position = Vector2(0, -49)
+
+[node name="LaserTimer" type="Timer" parent="." unique_id=1439964110]
+wait_time = 2.5
+one_shot = true
+
+[node name="LaserSound" type="AudioStreamPlayer2D" parent="." unique_id=1380226116]
+stream = ExtResource("3_fvtld")
+volume_db = 4.5
+
+[node name="DamageSound" type="AudioStreamPlayer2D" parent="." unique_id=1736403342]
+stream = ExtResource("4_ct4mp")
+volume_db = 5.474
+pitch_scale = 0.45
+
+[node name="ShieldAnimation" type="AnimatedSprite2D" parent="." unique_id=1279893631]
+sprite_frames = SubResource("SpriteFrames_1h5vk")
+frame_progress = 0.83135164
+
+[node name="ShieldTimer" type="Timer" parent="." unique_id=168804371]
+wait_time = 5.5
+one_shot = true
+
+[node name="ShieldSound" type="AudioStreamPlayer2D" parent="." unique_id=1368205219]
+stream = ExtResource("8_ihjo1")
+volume_db = 10.035
+
+[connection signal="timeout" from="LaserTimer" to="." method="_on_laser_timer_timeout"]
+[connection signal="timeout" from="ShieldTimer" to="." method="_on_shield_timer_timeout"]
