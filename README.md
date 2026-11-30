@@ -1,4 +1,4 @@
-\# ASTEROID
+# ASTEROID
 
 
 
@@ -10,27 +10,27 @@ I build this as a starting in this gave-dev so while i learning this I planned t
 
 
 
-\## Features
+## Features
 
 
 
-\- Player movement and laser shooting
+- Player movement and laser shooting
 
-\- Randomly generated asteroids
+- Randomly generated asteroids
 
-\- Health and score system
+- Health and score system
 
-\- Shield power-up with temporary immunity
+- Shield power-up with temporary immunity
 
-\- Re-Life power-up to restore lost health
+- Re-Life power-up to restore lost health
 
-\- Animations and sound effects
+- Animations and sound effects
 
-\- Game over and restart system
+- Game over and restart system
 
 
 
-\## Controls
+## Controls
 
 
 
@@ -46,21 +46,18 @@ I build this as a starting in this gave-dev so while i learning this I planned t
 
 
 
-\## Built With
+## Built With
 
 
 
-\- Godot Engine
+- Godot Engine
 
-\- GDScript
-
-
-
-\## Credits
+- GDScript
 
 
 
-\- Game assets: \[Kenney](https://kenney.nl/assets/space-shooter-redux)
+## Credits
 
 
 
+- Game assets: \[Kenney](https://kenney.nl/assets/space-shooter-redux)
