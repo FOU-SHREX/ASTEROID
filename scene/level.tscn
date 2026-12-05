@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c6p7pktcj2b0" path="res://assets/PNG/Effects/star3.png" id="5_u2b8d"]
 [ext_resource type="PackedScene" uid="uid://cskw6qaj4wjft" path="res://scene/ui.tscn" id="7_bddx0"]
 [ext_resource type="AudioStream" uid="uid://dctf865wf3khx" path="res://assets/Bonus/sfx_shieldDown.ogg" id="8_u2b8d"]
+[ext_resource type="AudioStream" uid="uid://sq6fvwnaw4sc" path="res://assets/Bonus/sfx_zap.ogg" id="9_aw33w"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wyvho"]
 animations = [{
@@ -398,8 +399,27 @@ stream = ExtResource("8_u2b8d")
 volume_db = 7.298
 pitch_scale = 0.55
 
+[node name="MultiShot" type="Node2D" parent="." unique_id=1797611532]
+
+[node name="MultiShotTimer" type="Timer" parent="." unique_id=366311203]
+wait_time = 90.0
+autostart = true
+
+[node name="BossTimer" type="Timer" parent="." unique_id=1512572681]
+wait_time = 180.0
+autostart = true
+
+[node name="Boss" type="Node2D" parent="." unique_id=431161974]
+
+[node name="BossSound" type="AudioStreamPlayer2D" parent="." unique_id=1212778145]
+stream = ExtResource("9_aw33w")
+volume_db = 5.473
+pitch_scale = 0.34
+
 [connection signal="laser" from="player" to="." method="_on_player_laser"]
 [connection signal="timeout" from="MeteorTimer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="MeteorTimer" to="." method="_on_meteor_timer_timeout"]
 [connection signal="timeout" from="ShieldTimer" to="." method="_on_shield_timer_timeout"]
 [connection signal="timeout" from="ReLifeTimer" to="." method="_on_re_life_timer_timeout"]
+[connection signal="timeout" from="MultiShotTimer" to="." method="_on_multi_shot_timer_timeout"]
+[connection signal="timeout" from="BossTimer" to="." method="_on_boss_timer_timeout"]

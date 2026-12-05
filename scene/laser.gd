@@ -9,3 +9,6 @@ func _ready():
 
 func _process(delta):
 	position.y -= speed * delta
+	
+	if global_position.y < -100:
+		queue_free()

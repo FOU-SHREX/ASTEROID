@@ -27,12 +27,12 @@ func _on_body_entered(_body):
 	collision.emit()
 	queue_free()
 
-func _on_area_entered(area):
+func _on_area_entered(_area):
 	if is_queued_for_deletion():
 		return
 	
 	collision.emit()
-	area.queue_free()
+	_area.queue_free()
 	queue_free()
 
 func _on_visible_on_screen_notifier_2d_screen_exited():

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dsyxtkruqg4cm"]
+
+[ext_resource type="Script" uid="uid://ciqabqrggwtxs" path="res://scene/enemy_laser.gd" id="1_e00he"]
+[ext_resource type="Texture2D" uid="uid://bae77dewylodt" path="res://assets/PNG/Lasers/laserGreen12.png" id="2_5lvbe"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2eg7s"]
+radius = 6.8
+height = 38.0
+
+[node name="Enemy_Laser" type="Area2D" unique_id=1101256727]
+collision_layer = 256
+collision_mask = 11
+script = ExtResource("1_e00he")
+
+[node name="laserImage" type="Sprite2D" parent="." unique_id=986850878]
+texture = ExtResource("2_5lvbe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=679381572]
+shape = SubResource("CapsuleShape2D_2eg7s")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

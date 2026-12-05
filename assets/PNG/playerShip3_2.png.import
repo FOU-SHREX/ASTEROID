@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1pt2cgr2s6m3"
-path="res://.godot/imported/playerShip3_orange.png-9b0e19b59620c7929aaa2494f6cf444b.ctex"
+uid="uid://b47yyf7wlnqge"
+path="res://.godot/imported/playerShip3_2.png-be2995e26c7a10e54d67c8ab5f009a75.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/PNG/playerShip3_orange.png"
-dest_files=["res://.godot/imported/playerShip3_orange.png-9b0e19b59620c7929aaa2494f6cf444b.ctex"]
+source_file="res://assets/PNG/playerShip3_2.png"
+dest_files=["res://.godot/imported/playerShip3_2.png-be2995e26c7a10e54d67c8ab5f009a75.ctex"]
 
 [params]
 

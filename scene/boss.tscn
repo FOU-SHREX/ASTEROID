@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://da64xsw5smm5g"]
+
+[ext_resource type="Script" uid="uid://ctd0ttkiglahk" path="res://scene/boss.gd" id="1_et0im"]
+[ext_resource type="Texture2D" uid="uid://diqhgc0wltk6j" path="res://assets/PNG/playerShip3_1.png" id="2_285t0"]
+
+[node name="Boss" type="Area2D" unique_id=151181464]
+collision_layer = 128
+collision_mask = 8
+script = ExtResource("1_et0im")
+
+[node name="BossImage" type="Sprite2D" parent="." unique_id=1584973760]
+rotation = 3.1415927
+texture = ExtResource("2_285t0")
+
+[node name="BossCollision" type="CollisionPolygon2D" parent="." unique_id=658834345]
+rotation = 3.1415927
+polygon = PackedVector2Array(-4, -38, 4, -38, 10, -23, 49, 22, 49, 29, 22, 29, 13, 38, -14, 38, -22, 29, -48, 29, -49, 21, -10, -24)
+
+[node name="LaserStartPosition" type="Marker2D" parent="." unique_id=770611506]
+position = Vector2(0, 39)
+
+[node name="laserTimer" type="Timer" parent="." unique_id=696707759]
+wait_time = 0.7
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="laserTimer" to="." method="_on_laser_timer_timeout"]

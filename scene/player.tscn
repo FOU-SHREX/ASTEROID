@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cys7m6fb5dike" path="res://assets/PNG/playerShip1_green.png" id="6_2fvbb"]
 [ext_resource type="Texture2D" uid="uid://dt4bvmk7ff0dj" path="res://assets/PNG/playerShip1_blue.png" id="7_ml7e8"]
 [ext_resource type="AudioStream" uid="uid://dk5uek76rclw" path="res://assets/Bonus/sfx_shieldUp.ogg" id="8_ihjo1"]
+[ext_resource type="AudioStream" uid="uid://sq6fvwnaw4sc" path="res://assets/Bonus/sfx_zap.ogg" id="9_2fvbb"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1h5vk"]
 animations = [{
@@ -30,7 +31,7 @@ animations = [{
 }]
 
 [node name="player" type="CharacterBody2D" unique_id=141590924]
-collision_mask = 6
+collision_mask = 262
 script = ExtResource("1_hjaqi")
 
 [node name="playerImage" type="Sprite2D" parent="." unique_id=742410367]
@@ -67,5 +68,15 @@ one_shot = true
 stream = ExtResource("8_ihjo1")
 volume_db = 10.035
 
+[node name="MultiShotSound" type="AudioStreamPlayer2D" parent="." unique_id=1700770575]
+stream = ExtResource("9_2fvbb")
+volume_db = 7.298
+pitch_scale = 0.76
+
+[node name="MultiShotTimer" type="Timer" parent="." unique_id=915100015]
+wait_time = 10.0
+one_shot = true
+
 [connection signal="timeout" from="LaserTimer" to="." method="_on_laser_timer_timeout"]
 [connection signal="timeout" from="ShieldTimer" to="." method="_on_shield_timer_timeout"]
+[connection signal="timeout" from="MultiShotTimer" to="." method="_on_multi_shot_timer_timeout"]

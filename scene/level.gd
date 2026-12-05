@@ -4,6 +4,8 @@ var meteor_scene: PackedScene = load("res://scene/meteor.tscn")
 var laser_scene: PackedScene = load("res://scene/laser.tscn")
 var shield_scene: PackedScene = load("res://scene/shield.tscn")
 var relife_scene: PackedScene = load("res://scene/re_life.tscn")
+var multishot_scene: PackedScene = load("res://scene/multi_shot.tscn")
+var boss_scene: PackedScene = load("res://scene/boss.tscn")
 var health := 5
 
 func _ready():
@@ -42,9 +44,15 @@ func _on_meteor_collision():
 		get_tree().change_scene_to_file.call_deferred("res://scene/game_over.tscn")
 
 func _on_player_laser(pos):
-	var laser = laser_scene.instantiate()
-	$Lasers.add_child(laser)
-	laser.position = pos
+	var offsets = [0]
+	
+	if $player.multishot_active:
+		offsets = [-40, -20, 0, 20, 40]
+	
+	for offset in offsets:
+		var laser = laser_scene.instantiate()
+		$Lasers.add_child(laser)
+		laser.global_position = pos + Vector2(offset, 0)
 
 
 func _on_shield_timer_timeout():
@@ -73,4 +81,42 @@ func _on_re_life_collision():
 		health += 1
 		get_tree().call_group('ui', 'set_helth', health)
 		$ReLifeSound.play()
+
+func _on_multi_shot_timer_timeout():
+	var multishot = multishot_scene.instantiate()
+	$MultiShot.add_child(multishot)
+	multishot.connect("collision", _on_multi_shot_collision)
 	
+
+func _on_multi_shot_collision():
+	$player.activate_multishot()
+
+
+func _on_boss_timer_timeout():
+	if $Boss.get_child_count() > 0:
+		return
+	var boss = boss_scene.instantiate()
+	$Boss.add_child(boss)
+	boss.global_position = Vector2(get_viewport_rect().size.x / 2, -100)
+	boss.connect("hit", _on_boss_hit, CONNECT_DEFERRED)
+	
+func _on_boss_hit(pos):
+	var random_powerup = randi_range(1, 3)
+	
+	if random_powerup == 1:
+		var shield = shield_scene.instantiate()
+		$Shield.add_child(shield)
+		shield.global_position = pos + Vector2(0, 40)
+		shield.connect("collision", _on_shield_collision)
+	
+	elif  random_powerup == 2:
+		var relife = relife_scene.instantiate()
+		$ReLife.add_child(relife)
+		relife.global_position = pos + Vector2(0, 40)
+		relife.connect("collision", _on_re_life_collision)
+		
+	elif  random_powerup == 3:
+		var multishot = multishot_scene.instantiate()
+		$MultiShot.add_child(multishot)
+		multishot.global_position = pos + Vector2(0, 40)
+		multishot.connect("collision", _on_multi_shot_collision)

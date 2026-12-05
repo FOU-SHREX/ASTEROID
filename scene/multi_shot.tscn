@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://8vos7ug8i0bw"]
+
+[ext_resource type="Texture2D" uid="uid://bs8epdjm6doiy" path="res://assets/PNG/Power-ups/bolt_gold.png" id="1_8tm1n"]
+[ext_resource type="Script" uid="uid://bh0416o5fiom0" path="res://scene/multi_shot.gd" id="1_twk2g"]
+
+[node name="MultiShot" type="Area2D" unique_id=1075323073]
+collision_layer = 64
+collision_mask = 9
+script = ExtResource("1_twk2g")
+
+[node name="MultiShotImage" type="Sprite2D" parent="." unique_id=576504891]
+position = Vector2(1.0000001, 1.9999998)
+scale = Vector2(1.2631578, 1.2)
+texture = ExtResource("1_8tm1n")
+
+[node name="MultiShotCollision" type="CollisionPolygon2D" parent="." unique_id=1341299820]
+position = Vector2(1, 1.0000001)
+scale = Vector2(1.2847223, 1.1458334)
+polygon = PackedVector2Array(-8, -15, -8, 3, -3, 5, -4.67027, 16.581818, -1.5567566, 16.581818, 10, 0, 4.6702695, -3.490909, 10, -14)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=203187208]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

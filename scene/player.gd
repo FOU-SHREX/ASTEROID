@@ -3,6 +3,7 @@ extends CharacterBody2D
 @export var speed := 500
 var can_shoot : bool = true
 var shield_active := false
+var multishot_active := false
 
 signal laser(pos)
 
@@ -42,3 +43,10 @@ func _on_shield_timer_timeout():
 	$ShieldAnimation.hide()
 	$playerImage.show()
 	
+func activate_multishot():
+	multishot_active = true
+	$MultiShotTimer.start()
+	$MultiShotSound.play()
+
+func _on_multi_shot_timer_timeout():
+	multishot_active = false
